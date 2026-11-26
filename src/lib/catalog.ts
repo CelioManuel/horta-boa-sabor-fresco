@@ -2,6 +2,10 @@ export function produceFamily(name: string) {
   return name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase().split(/[\s(]/)[0] ?? "";
 }
 
+export function classifyProduct<T extends { name: string; category: string }>(product: T): T {
+  return produceFamily(product.name) === "cebola" ? { ...product, category: "Vegetais" } : product;
+}
+
 export const variantSizes = ["Pequenas", "Médias", "Grandes", "Outras variantes"] as const;
 export type VariantSize = (typeof variantSizes)[number];
 

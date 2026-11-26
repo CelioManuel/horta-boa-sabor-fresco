@@ -14,3 +14,4 @@
 - Administrator-created email accounts remain unconfirmed until email verification; email delivery failure keeps the account pending and must not roll back a valid profile.
 - Management access is role `admin` (everything) or granted rows in `user_permissions` checked by `private.has_permission`; UI tabs and RLS both use the same permission keys so hidden tabs are also blocked in the database.
 - The activity history (`audit_logs`) is written only by database triggers and the `log_sign_in` function, so app code never inserts log rows directly.
+- Apply catalogue classification through `classifyProduct` at customer/admin product read boundaries and admin saves; one shared rule keeps filters, details, variants and future basket additions consistent without rewriting historical orders.

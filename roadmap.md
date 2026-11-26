@@ -1,5 +1,10 @@
 # Horta Boa roadmap
 
+- [x] Correct onion classification to Vegetais across catalogue, filters, detail, variants and admin reads/saves; six tests passed and 15 real catalogue variants verified (all out of stock).
+- [x] Check HTTPS on both public domains: valid HTTPS, HTTP redirects and secure browser contexts; no insecure home resources observed.
+- [ ] Identify the user's specific Not secure warning (awaiting screenshot with full address).
+- [ ] Deploy this onion category correction to the user's own server (requires server access or user installation).
+
 - [x] Remove baskets from produce size photos and restore original golden onion colours across catalogue and variants; browser verified
 
 - [x] Match red potato shape/colour to uploaded reference and apply size photos to Products and product detail; verified catalogue, detail and family photos in browser

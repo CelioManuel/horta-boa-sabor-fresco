@@ -11,6 +11,7 @@ import { DeletionRequestsAdmin } from "@/components/pages/AccountDeletion";
 import { AuditLog } from "@/components/pages/AuditLog";
 import { useAccess } from "@/components/AccessProvider";
 import { hasPermission, type Permission } from "@/lib/access";
+import { classifyProduct } from "@/lib/catalog";
 
 type Role = "admin" | "operator" | "customer";
 type Product = { id: string; sku?: string | null; name: string; category: string; price: number; unit_label: string; min_quantity: number; stock: number; image_key: string; description: string; is_active: boolean; is_featured: boolean };
@@ -40,7 +41,7 @@ export function AdminPanel() {
   const [search, setSearch] = useState("");
   const [onlyVisible, setOnlyVisible] = useState<"all" | "on" | "off">("all");
 
-  const loadProducts = async () => { const { data } = await supabase.from("products").select("*").order("name"); setProducts((data ?? []).map((p) => ({ ...p, price: Number(p.price), stock: Number(p.stock), min_quantity: Number(p.min_quantity) }))); };
+  const loadProducts = async () => { const { data } = await supabase.from("products").select("*").order("name"); setProducts((data ?? []).map((p) => classifyProduct({ ...p, price: Number(p.price), stock: Number(p.stock), min_quantity: Number(p.min_quantity) }))); };
   const loadPeople = async () => {
     const [{ data: prof }, { data: roles }] = await Promise.all([supabase.from("profiles").select("id,full_name,phone").order("created_at"), supabase.from("user_roles").select("user_id,role")]);
     setPeople((prof ?? []).map((p) => ({ ...p, roles: (roles ?? []).filter((r) => r.user_id === p.id).map((r) => r.role as Role) })));
@@ -51,7 +52,7 @@ export function AdminPanel() {
 
   const saveProduct = async () => {
     if (!editing || !editing.name.trim()) return flash("Indique o nome do produto.");
-    const { id, ...row } = editing;
+    const { id, ...row } = classifyProduct(editing);
     const { error } = id ? await supabase.from("products").update(row).eq("id", id) : await supabase.from("products").insert(row);
     if (error) return flash("Erro: " + error.message);
     setEditing(null); flash("Produto guardado."); void loadProducts();

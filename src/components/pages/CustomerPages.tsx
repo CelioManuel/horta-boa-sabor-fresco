@@ -11,6 +11,8 @@ import { useServerFn } from "@tanstack/react-start";
 import { DeleteAccountSection } from "@/components/pages/AccountDeletion";
 import { stockState } from "@/components/AdminPanel";
 import { Empty, Page, PageTitle, StatusTimeline, fieldCls, mzn, paymentLabel, statusLabel } from "@/components/ui-bits";
+import { classifyProduct } from "@/lib/catalog";
+import { loadVisibleProducts } from "@/lib/catalog-data";
 
 const sprite: Record<string, string> = { tomate: "product-tomate", batata: "product-batata", cenoura: "product-cenoura", cebola: "product-cebola", repolho: "product-repolho", pimento: "product-pimento" };
 export const photoClass = (key: string) => sprite[key] ?? "product-generic";
@@ -33,9 +35,9 @@ export function ProductDetail({ id }: { id: string }) {
   const [related, setRelated] = useState<Prod[]>([]);
   useEffect(() => {
     void supabase.from("products").select("id,name,category,price,unit_label,min_quantity,image_key,stock,description").eq("id", id).maybeSingle().then(async ({ data }) => {
-      const prod = data ? { ...data, price: Number(data.price), stock: Number(data.stock), min_quantity: Number(data.min_quantity) } : null;
+      const prod = data ? classifyProduct({ ...data, price: Number(data.price), stock: Number(data.stock), min_quantity: Number(data.min_quantity) }) : null;
       setP(prod);
-      if (prod) { const { data: r } = await supabase.from("products").select("id,name,category,price,unit_label,min_quantity,image_key,stock,description").eq("is_active", true).eq("category", prod.category).neq("id", id).limit(4); setRelated((r ?? []).map((x) => ({ ...x, price: Number(x.price), stock: Number(x.stock), min_quantity: Number(x.min_quantity) }))); }
+      if (prod) { const all = await loadVisibleProducts().catch(() => []); setRelated(all.filter((item) => item.category === prod.category && item.id !== id).slice(0, 4)); }
     });
   }, [id]);
   if (p === undefined) return <Page><Loading /></Page>;
