@@ -1,3 +1,4 @@
+import { LoadingScreen } from "@/components/LoadingScreen";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { Navigate, useRouterState } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
@@ -42,7 +43,7 @@ export function AccessProvider({ children }: { children: ReactNode }) {
     return () => { active = false; version++; listener.subscription.unsubscribe(); };
   }, []);
 
-  if (!identity.ready) return <main className="flex min-h-screen items-center justify-center bg-background text-muted-foreground"><p role="status">A confirmar acesso…</p></main>;
+  if (!identity.ready) return <LoadingScreen />;
   if (identity.error) return <main className="flex min-h-screen items-center justify-center bg-background text-foreground"><p role="alert">Não foi possível confirmar as permissões. Atualize a página para tentar novamente.</p></main>;
   if (!canOpenPage(identity.role, pathname)) return <Navigate to="/operador" replace />;
   return <AccessContext.Provider value={identity}>{children}</AccessContext.Provider>;
