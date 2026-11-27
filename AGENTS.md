@@ -15,3 +15,4 @@
 - Management access is role `admin` (everything) or granted rows in `user_permissions` checked by `private.has_permission`; UI tabs and RLS both use the same permission keys so hidden tabs are also blocked in the database.
 - The activity history (`audit_logs`) is written only by database triggers and the `log_sign_in` function, so app code never inserts log rows directly.
 - Apply catalogue classification through `classifyProduct` at customer/admin product read boundaries and admin saves; one shared rule keeps filters, details, variants and future basket additions consistent without rewriting historical orders.
+- Resolve the shared logo's CDN pointer through `brand-assets` to an absolute asset-gateway URL for self-hosted installations; derive a small local favicon from the same source so browser icons stay aligned.

@@ -21,7 +21,7 @@ import { AdminPanel, stockState } from "@/components/AdminPanel";
 import { OperatorPanel } from "@/components/pages/OperatorPanel";
 import { Empty, PageTitle, fieldCls, mzn } from "@/components/ui-bits";
 import heroImage from "@/assets/horta-boa-hero.jpg";
-import logoMark from "@/assets/horta-boa-mark.png";
+import { logoUrl } from "@/lib/brand-assets";
 
 type View = "catalog" | "cart" | "orders" | "account" | "admin" | "operator" | "page";
 type DbProduct = { id: string; name: string; category: string; price: number; unit_label: string; min_quantity: number; image_key: string; stock: number; description: string; is_featured: boolean };
@@ -81,7 +81,7 @@ export function HortaBoaApp({ view, children, catalogMode = "home", family = "" 
         <div className="mx-auto flex h-18 max-w-7xl items-center gap-4 px-4 sm:px-6">
           {!isOperator && <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Abrir menu" onClick={() => setMenuOpen(true)}><Menu /></Button>}
           <Link to={isOperator ? "/operador" : "/"} className="flex items-center gap-2.5" aria-label="Horta Boa">
-            <img src={logoMark} alt="" className="h-10 w-10 object-contain" width={1024} height={1024} />
+            <img src={logoUrl} alt="Logo da Horta Boa" className="h-16 w-16 shrink-0 object-contain" width={1036} height={1036} />
             <div><strong className="block font-display text-xl leading-none text-primary">Horta Boa</strong><span className="text-[10px] font-bold uppercase tracking-[.18em] text-muted-foreground">Fresco da nossa terra</span></div>
           </Link>
           {isOperator ? <div className="ml-auto flex items-center gap-3"><span className="hidden text-sm text-muted-foreground sm:block">Operador</span><Button variant="outline" size="sm" onClick={() => void signOut()}><LogOut /> Sair</Button></div> : <><nav className="ml-auto hidden items-center gap-1 lg:flex">
@@ -95,7 +95,7 @@ export function HortaBoaApp({ view, children, catalogMode = "home", family = "" 
         </div>
       </header>
 
-      {menuOpen && <div className="fixed inset-0 z-50 bg-overlay" onClick={() => setMenuOpen(false)}><aside className="h-full w-[84%] max-w-sm bg-background p-5" onClick={(event) => event.stopPropagation()}><div className="mb-8 flex items-center justify-between"><span className="font-display text-2xl text-primary">Horta Boa</span><Button variant="ghost" size="icon" onClick={() => setMenuOpen(false)}><X /></Button></div><div className="grid gap-2"><NavItem to="/" icon={Home} label="Início" /><NavItem to="/produtos" icon={Sprout} label="Produtos" /><NavItem to="/carrinho" icon={ShoppingCart} label="Carrinho" /><NavItem to="/encomendas" icon={Package} label="Encomendas" /><NavItem to="/conta" icon={CircleUserRound} label="Conta" /></div></aside></div>}
+      {menuOpen && <div className="fixed inset-0 z-50 bg-overlay" onClick={() => setMenuOpen(false)}><aside className="h-full w-[84%] max-w-sm bg-background p-5" onClick={(event) => event.stopPropagation()}><div className="mb-8 flex items-center justify-between"><img src={logoUrl} alt="Logo da Horta Boa" className="h-20 w-20 object-contain" width={1036} height={1036} /><Button variant="ghost" size="icon" aria-label="Fechar menu" onClick={() => setMenuOpen(false)}><X /></Button></div><div className="grid gap-2"><NavItem to="/" icon={Home} label="Início" /><NavItem to="/produtos" icon={Sprout} label="Produtos" /><NavItem to="/carrinho" icon={ShoppingCart} label="Carrinho" /><NavItem to="/encomendas" icon={Package} label="Encomendas" /><NavItem to="/conta" icon={CircleUserRound} label="Conta" /></div></aside></div>}
 
       {view === "catalog" && <Catalog mode={catalogMode} family={family} products={visible} allProducts={catalogue} categories={categories} category={category} setCategory={setCategory} query={query} setQuery={setQuery} add={(product) => { add(asCartProduct(product)); setNotice(`${product.name} adicionado ao carrinho`); }} />}
       {view === "cart" && <Cart lines={lines} subtotal={subtotal} change={change} remove={remove} clear={clear} />}

@@ -4,7 +4,7 @@ import { ArrowLeft, Leaf, Loader2, Mail, Phone, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { normalizePhone } from "@/lib/phone";
-import logo from "@/assets/horta-boa-mark.png";
+import { logoUrl } from "@/lib/brand-assets";
 import hero from "@/assets/horta-boa-hero.jpg";
 import { fieldCls } from "@/components/ui-bits";
 import { PasswordInput } from "@/components/PasswordInput";
@@ -89,7 +89,7 @@ function AuthPage() {
     <section className="relative hidden overflow-hidden bg-primary lg:block"><img src={hero} alt="Hortícolas frescos" className="absolute inset-0 h-full w-full object-cover" /><div className="absolute inset-0 bg-hero-overlay" /><div className="relative flex h-full items-end p-12 text-primary-foreground"><div><Leaf className="mb-4 h-8 w-8 text-harvest" /><h1 className="font-display text-5xl">Fresco começa aqui.</h1><p className="mt-3 max-w-md text-primary-foreground/80">Da colheita à sua porta, com entrega gratuita.</p></div></div></section>
     <section className="flex items-center justify-center p-5"><div className="w-full max-w-md rounded-lg border border-border bg-card p-6 shadow-xl sm:p-8">
       <Button variant="ghost" size="sm" asChild><Link to="/"><ArrowLeft /> Voltar</Link></Button>
-      <div className="mt-5 flex items-center gap-3"><img src={logo} alt="" className="h-12 w-12" width={1024} height={1024} /><div><span className="font-display text-2xl text-primary">Horta Boa</span><p className="text-xs text-muted-foreground">Fresco da nossa terra</p></div></div>
+      <div className="mt-5 flex items-center gap-3"><img src={logoUrl} alt="Logo da Horta Boa" className="h-20 w-20 shrink-0 object-contain" width={1036} height={1036} /><div><span className="font-display text-2xl text-primary">Horta Boa</span><p className="text-xs text-muted-foreground">Fresco da nossa terra</p></div></div>
       <h2 className="mt-8 font-display text-3xl">{pendingEmail ? "Confirmar email" : pendingPhone ? "Confirmar telemóvel" : signup ? "Criar conta" : "Bem-vindo de volta"}</h2>
       {!pendingPhone && !pendingEmail && <div className="mt-5 grid grid-cols-2 gap-2" role="group" aria-label="Método de registo"><Button type="button" variant={mode === "email" ? "default" : "outline"} aria-pressed={mode === "email"} onClick={() => { setMode("email"); reset(); }}><Mail /> Email</Button><Button type="button" variant={mode === "phone" ? "default" : "outline"} aria-pressed={mode === "phone"} onClick={() => { setMode("phone"); reset(); }}><Phone /> Telemóvel</Button></div>}
       <form className="mt-6 space-y-4" onSubmit={submit}>
