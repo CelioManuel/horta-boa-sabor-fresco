@@ -3,6 +3,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { Bell, Check, CheckCheck, MapPin, Minus, Pencil, Plus, Save, ShoppingBasket, Star, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PasswordInput } from "@/components/PasswordInput";
+import { QuantityInput } from "@/components/QuantityInput";
 import { supabase } from "@/integrations/supabase/client";
 import { useStore } from "@/lib/store";
 import { VariantPhoto } from "@/components/VariantPhoto";
@@ -43,7 +44,7 @@ export function ProductDetail({ id }: { id: string }) {
   if (p === undefined) return <Page><Loading /></Page>;
   if (!p) return <Page><Empty title="Produto não encontrado" text="Este produto já não está disponível." action="Ver produtos" to="/produtos" /></Page>;
   const st = stockState(p.stock);
-  const addToCart = () => { for (let i = 0; i < qty; i++) add({ id: p.id, name: p.name, category: p.category, price: p.price, unitLabel: p.unit_label, minQuantity: p.min_quantity, imageKey: p.image_key, stock: p.stock }); void navigate({ to: "/carrinho" }); };
+  const addToCart = () => { add({ id: p.id, name: p.name, category: p.category, price: p.price, unitLabel: p.unit_label, minQuantity: p.min_quantity, imageKey: p.image_key, stock: p.stock }, qty); void navigate({ to: "/carrinho" }); };
   return <Page wide>
     <PageTitle back="/produtos" title={p.name} subtitle={p.category} />
     <div className="grid gap-8 md:grid-cols-2">
@@ -54,7 +55,7 @@ export function ProductDetail({ id }: { id: string }) {
         <p className="text-sm text-muted-foreground">por {p.unit_label}</p>
         {p.description && <p className="mt-5 leading-7 text-muted-foreground">{p.description}</p>}
         <div className="mt-6 flex items-center gap-4">
-          <div className="flex items-center rounded-md border border-input"><Button variant="ghost" size="icon" onClick={() => setQty(Math.max(1, qty - 1))} aria-label="Menos"><Minus /></Button><span className="w-10 text-center font-bold">{qty}</span><Button variant="ghost" size="icon" onClick={() => setQty(Math.min(Math.max(1, p.stock), qty + 1))} aria-label="Mais"><Plus /></Button></div>
+          <QuantityInput value={qty} stock={p.stock} onChange={setQty} />
           <strong>{mzn(p.price * p.min_quantity * qty)}</strong>
         </div>
         <Button size="lg" className="mt-6 w-full sm:w-auto" disabled={p.stock <= 0} onClick={addToCart}><ShoppingBasket /> Adicionar ao carrinho</Button>

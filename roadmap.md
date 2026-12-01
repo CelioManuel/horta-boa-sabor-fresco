@@ -1,5 +1,9 @@
 # Horta Boa roadmap
 
+- [x] Add direct quantity entry in product details, variants and basket; 13 tests passed and shared basket/input verified in a browser on desktop/mobile.
+- [x] Show the complete, larger logo on the loading screen; desktop/mobile screenshots verified without cropping.
+- [ ] Verify quantity selection with real catalogue data through the complete app (blocked by existing Nitro preview startup error resolving /persist/node_modules/nitro/dist/runtime/internal/vite/dev-entry.mjs; isolated component checks passed).
+
 - [x] Correct onion classification to Vegetais across catalogue, filters, detail, variants and admin reads/saves; six tests passed and 15 real catalogue variants verified (all out of stock).
 - [x] Check HTTPS on both public domains: valid HTTPS, HTTP redirects and secure browser contexts; no insecure home resources observed.
 - [ ] Identify the user's specific Not secure warning (awaiting screenshot with full address).

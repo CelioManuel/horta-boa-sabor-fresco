@@ -1,3 +1,4 @@
+import { QuantityInput } from "@/components/QuantityInput";
 import { LoadingScreen } from "@/components/LoadingScreen";
 import { DEFAULT_MIN_DELIVERY, canDeliver, checkoutTotals, itemPromoDiscount, type ItemPromo } from "@/lib/checkout";
 import { notifyNewOrder } from "@/lib/order-notify.functions";
@@ -45,7 +46,7 @@ export function HortaBoaApp({ view, children, catalogMode = "home", family = "" 
   const queryClient = useQueryClient();
   const { email: userEmail, role, permissions, ready: identityReady } = useAccess();
   const isOperator = operatorOnly(role);
-  const { lines, count, subtotal, add, change, remove, clear } = useStore();
+  const { lines, count, subtotal, add, setQuantity, remove, clear } = useStore();
   const [products, setProducts] = useState<DbProduct[]>([]);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("Todos");
@@ -99,7 +100,7 @@ export function HortaBoaApp({ view, children, catalogMode = "home", family = "" 
       {menuOpen && <div className="fixed inset-0 z-50 bg-overlay" onClick={() => setMenuOpen(false)}><aside className="h-full w-[84%] max-w-sm bg-background p-5" onClick={(event) => event.stopPropagation()}><div className="mb-8 flex items-center justify-between"><img src={logoUrl} alt="Logo da Horta Boa" className="h-20 w-20 object-contain" width={1036} height={1036} /><Button variant="ghost" size="icon" aria-label="Fechar menu" onClick={() => setMenuOpen(false)}><X /></Button></div><div className="grid gap-2"><NavItem to="/" icon={Home} label="Início" /><NavItem to="/produtos" icon={Sprout} label="Produtos" /><NavItem to="/carrinho" icon={ShoppingCart} label="Carrinho" /><NavItem to="/encomendas" icon={Package} label="Encomendas" /><NavItem to="/conta" icon={CircleUserRound} label="Conta" /></div></aside></div>}
 
       {view === "catalog" && <Catalog mode={catalogMode} family={family} products={visible} allProducts={catalogue} categories={categories} category={category} setCategory={setCategory} query={query} setQuery={setQuery} add={(product) => { add(asCartProduct(product)); setNotice(`${product.name} adicionado ao carrinho`); }} />}
-      {view === "cart" && <Cart lines={lines} subtotal={subtotal} change={change} remove={remove} clear={clear} />}
+      {view === "cart" && <Cart lines={lines} subtotal={subtotal} setQuantity={setQuantity} remove={remove} clear={clear} />}
       {view === "orders" && <Orders orders={orders} signedIn={Boolean(userEmail)} />}
       {view === "account" && <Account email={userEmail} role={role} manage={canOpenManagement(role, permissions)} signOut={signOut} />}
       {view === "page" && children}
@@ -149,7 +150,7 @@ function productLink(mode: "home" | "products", product: DbProduct) {
 
 type Method = "mpesa" | "emola" | "pos" | "cash";
 type Addr = { id: string; label: string; address: string; city: string; is_default: boolean };
-function Cart({ lines, subtotal, change, remove, clear }: { lines: ReturnType<typeof useStore>["lines"]; subtotal: number; change: (id: string, delta: number) => void; remove: (id: string) => void; clear: () => void }) {
+function Cart({ lines, subtotal, setQuantity, remove, clear }: { lines: ReturnType<typeof useStore>["lines"]; subtotal: number; setQuantity: (id: string, quantity: number) => void; remove: (id: string) => void; clear: () => void }) {
   const navigate = useNavigate();
   const [method, setMethod] = useState<Method>("mpesa");
   const [signedIn, setSignedIn] = useState(false);
@@ -202,7 +203,7 @@ function Cart({ lines, subtotal, change, remove, clear }: { lines: ReturnType<ty
     clear();
     await navigate({ to: "/encomendas/$id", params: { id: order.id } });
   };
-  return <main className="mx-auto min-h-[calc(100vh-72px)] max-w-6xl px-4 pb-28 pt-8 sm:px-6"><PageTitle back="/produtos" title="O seu carrinho" subtitle={`${lines.length} tipos de produtos selecionados`} />{lines.length === 0 ? <Empty icon={ShoppingBasket} title="O seu cesto está vazio" text="Escolha produtos frescos para começar a sua encomenda." action="Ver produtos" to="/produtos" /> : <div className="grid gap-8 lg:grid-cols-[1.35fr_.65fr]"><div className="space-y-3">{lines.map((line) => <article key={line.id} className="flex gap-4 rounded-lg border border-border bg-card p-3"><div className={`product-thumb ${productPositions[line.imageKey] ?? "product-generic"}`} style={productImageStyle(line.imageKey)} /><div className="min-w-0 flex-1"><div className="flex justify-between gap-3"><div><h3 className="font-display text-lg">{line.name}</h3><p className="text-xs text-muted-foreground">{mzn(line.price)} / {line.unitLabel}</p></div><Button variant="ghost" size="icon" onClick={() => remove(line.id)} aria-label="Remover"><Trash2 className="text-destructive" /></Button></div><div className="mt-3 flex items-center justify-between"><div className="flex items-center rounded-md border border-input"><Button variant="ghost" size="icon" onClick={() => change(line.id, -1)} aria-label="Menos"><Minus /></Button><span className="w-8 text-center text-sm font-bold">{line.quantity}</span><Button variant="ghost" size="icon" onClick={() => change(line.id, 1)} aria-label="Mais"><Plus /></Button></div><strong>{mzn(line.price * line.minQuantity * line.quantity)}</strong></div></div></article>)}</div>
+  return <main className="mx-auto min-h-[calc(100vh-72px)] max-w-6xl px-4 pb-28 pt-8 sm:px-6"><PageTitle back="/produtos" title="O seu carrinho" subtitle={`${lines.length} tipos de produtos selecionados`} />{lines.length === 0 ? <Empty icon={ShoppingBasket} title="O seu cesto está vazio" text="Escolha produtos frescos para começar a sua encomenda." action="Ver produtos" to="/produtos" /> : <div className="grid gap-8 lg:grid-cols-[1.35fr_.65fr]"><div className="space-y-3">{lines.map((line) => <article key={line.id} className="flex gap-4 rounded-lg border border-border bg-card p-3"><div className={`product-thumb ${productPositions[line.imageKey] ?? "product-generic"}`} style={productImageStyle(line.imageKey)} /><div className="min-w-0 flex-1"><div className="flex justify-between gap-3"><div><h3 className="font-display text-lg">{line.name}</h3><p className="text-xs text-muted-foreground">{mzn(line.price)} / {line.unitLabel}</p></div><Button variant="ghost" size="icon" onClick={() => remove(line.id)} aria-label="Remover"><Trash2 className="text-destructive" /></Button></div><div className="mt-3 flex flex-wrap items-center justify-between gap-2"><QuantityInput value={line.quantity} stock={line.stock} label={`Quantidade de ${line.name}`} onChange={(quantity) => setQuantity(line.id, quantity)} /><strong>{mzn(line.price * line.minQuantity * line.quantity)}</strong></div></div></article>)}</div>
   <aside className="h-fit rounded-lg border border-border bg-card p-5 shadow-sm">
     <h2 className="font-display text-2xl">Resumo</h2>
     <div className="mt-5 space-y-3 text-sm"><div className="flex justify-between"><span className="text-muted-foreground">Produtos</span><span>{mzn(subtotal)}</span></div>{discount > 0 && <div className="flex justify-between"><span className="text-muted-foreground">Promoções</span><span className="text-primary">−{mzn(discount)}</span></div>}<div className="flex justify-between"><span className="text-muted-foreground">{mode === "pickup" ? "Levantamento" : "Entrega"}</span><span className="text-primary">Grátis</span></div><div className="flex justify-between border-t border-border pt-3 text-lg font-bold"><span>Total</span><span>{mzn(total)}</span></div></div>

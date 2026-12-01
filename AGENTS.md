@@ -16,3 +16,4 @@
 - The activity history (`audit_logs`) is written only by database triggers and the `log_sign_in` function, so app code never inserts log rows directly.
 - Apply catalogue classification through `classifyProduct` at customer/admin product read boundaries and admin saves; one shared rule keeps filters, details, variants and future basket additions consistent without rewriting historical orders.
 - Serve the logo as a transparent PNG from `public/horta-boa-logo.png` via `brand-assets`; no CDN pointer, so self-hosted installs need no extra steps.
+- Use shared QuantityInput and normalizeQuantity for package quantities in product details, variants and the basket; this keeps direct entry and stock limits consistent.

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Minus, Plus, ShoppingBasket } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { QuantityInput } from "@/components/QuantityInput";
 import { Empty, Page, PageTitle, fieldCls, mzn } from "@/components/ui-bits";
 import { stockState } from "@/components/AdminPanel";
 import { VariantPhoto } from "@/components/VariantPhoto";
@@ -45,7 +46,7 @@ export function ProductVariants({ family }: { family: string }) {
   const groups = groupVariants(variants);
   const selectVariant = (id: string) => { setSelectedId(id); setQuantity(1); setNotice(""); };
   const addToCart = () => {
-    for (let i = 0; i < quantity; i++) add({ id: product.id, name: product.name, category: product.category, price: product.price, unitLabel: product.unit_label, minQuantity: product.min_quantity, imageKey: product.image_key, stock: product.stock });
+    add({ id: product.id, name: product.name, category: product.category, price: product.price, unitLabel: product.unit_label, minQuantity: product.min_quantity, imageKey: product.image_key, stock: product.stock }, quantity);
     setNotice(`${product.name} adicionado ao carrinho`);
   };
 
@@ -64,11 +65,7 @@ export function ProductVariants({ family }: { family: string }) {
           </select>
         </label>
         <div className="mt-6 flex flex-wrap items-center gap-4">
-          <div className="flex items-center rounded-md border border-input">
-            <Button variant="ghost" size="icon" disabled={quantity <= 1} aria-label="Menos" onClick={() => setQuantity((value) => Math.max(1, value - 1))}><Minus /></Button>
-            <span className="w-10 text-center font-bold">{quantity}</span>
-            <Button variant="ghost" size="icon" disabled={product.stock <= quantity} aria-label="Mais" onClick={() => setQuantity((value) => Math.min(product.stock, value + 1))}><Plus /></Button>
-          </div>
+          <QuantityInput key={selectedId} value={quantity} stock={product.stock} onChange={setQuantity} />
           <strong>{mzn(product.price * product.min_quantity * quantity)}</strong>
         </div>
         <Button size="lg" className="mt-6 w-full sm:w-auto" disabled={product.stock <= 0} onClick={addToCart}><ShoppingBasket /> Adicionar ao carrinho</Button>

@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { normalizeQuantity } from "@/lib/quantity";
 
 export type CartProduct = { id: string; name: string; category: string; price: number; unitLabel: string; minQuantity: number; imageKey: string; stock: number };
 export type CartLine = CartProduct & { quantity: number };
@@ -7,8 +8,9 @@ type StoreValue = {
   lines: CartLine[];
   count: number;
   subtotal: number;
-  add: (product: CartProduct) => void;
+  add: (product: CartProduct, quantity?: number) => void;
   change: (id: string, delta: number) => void;
+  setQuantity: (id: string, quantity: number) => void;
   remove: (id: string) => void;
   clear: () => void;
 };
@@ -35,11 +37,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     lines,
     count: lines.reduce((sum, line) => sum + line.quantity, 0),
     subtotal: lines.reduce((sum, line) => sum + line.price * line.minQuantity * line.quantity, 0),
-    add: (product) => setLines((current) => {
+    add: (product, quantity = 1) => setLines((current) => {
+      if (product.stock <= 0) return current;
       const found = current.find((line) => line.id === product.id);
-      return found ? current.map((line) => line.id === product.id ? { ...line, quantity: line.quantity + 1 } : line) : [...current, { ...product, quantity: 1 }];
+      return found ? current.map((line) => line.id === product.id ? { ...line, stock: product.stock, quantity: normalizeQuantity(line.quantity + quantity, product.stock) } : line) : [...current, { ...product, quantity: normalizeQuantity(quantity, product.stock) }];
     }),
-    change: (id, delta) => setLines((current) => current.map((line) => line.id === id ? { ...line, quantity: Math.max(1, line.quantity + delta) } : line)),
+    change: (id, delta) => setLines((current) => current.map((line) => line.id === id ? { ...line, quantity: normalizeQuantity(line.quantity + delta, line.stock) } : line)),
+    setQuantity: (id, quantity) => setLines((current) => current.map((line) => line.id === id ? { ...line, quantity: normalizeQuantity(quantity, line.stock) } : line)),
     remove: (id) => setLines((current) => current.filter((line) => line.id !== id)),
     clear: () => setLines([]),
   }), [lines]);
