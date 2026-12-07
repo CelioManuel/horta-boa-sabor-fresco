@@ -1,5 +1,9 @@
 # Horta Boa roadmap
 
+- [ ] Add Contactos navigation and page with a form addressed to geral@hortaboa.com, public phone +258 845 630 988, three provided map links and Facebook Like plugin.
+- [ ] Require customers to accept linked Terms and Conditions before checkout can be submitted.
+- [ ] Show the legal documents from the supplied files and add a shared footer with their links and the 2026 copyright line on every page.
+
 - [x] Add direct quantity entry in product details, variants and basket; 13 tests passed and shared basket/input verified in a browser on desktop/mobile.
 - [x] Show the complete, larger logo on the loading screen; desktop/mobile screenshots verified without cropping.
 - [ ] Verify quantity selection with real catalogue data through the complete app (blocked by existing Nitro preview startup error resolving /persist/node_modules/nitro/dist/runtime/internal/vite/dev-entry.mjs; isolated component checks passed).
