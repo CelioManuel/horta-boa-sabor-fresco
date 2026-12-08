@@ -1,6 +1,6 @@
 import { QuantityInput } from "@/components/QuantityInput";
 import { LoadingScreen } from "@/components/LoadingScreen";
-import { DEFAULT_MIN_DELIVERY, canDeliver, checkoutTotals, itemPromoDiscount, type ItemPromo } from "@/lib/checkout";
+import { DEFAULT_MIN_DELIVERY, canDeliver, canFinalizeOrder, checkoutTotals, itemPromoDiscount, type ItemPromo } from "@/lib/checkout";
 import { notifyNewOrder } from "@/lib/order-notify.functions";
 import { productImageStyle } from "@/lib/product-images";
 import { VariantPhoto } from "@/components/VariantPhoto";
@@ -17,6 +17,8 @@ import {
   Settings, ShoppingBasket, ShoppingCart, Sprout, Store, Trash2, Truck, Users, X
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { supabase } from "@/integrations/supabase/client";
 import { useStore, type CartProduct } from "@/lib/store";
 import { AdminPanel, stockState } from "@/components/AdminPanel";

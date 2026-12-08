@@ -17,3 +17,4 @@
 - Apply catalogue classification through `classifyProduct` at customer/admin product read boundaries and admin saves; one shared rule keeps filters, details, variants and future basket additions consistent without rewriting historical orders.
 - Serve the logo as a transparent PNG from `public/horta-boa-logo.png` via `brand-assets`; no CDN pointer, so self-hosted installs need no extra steps.
 - Use shared QuantityInput and normalizeQuantity for package quantities in product details, variants and the basket; this keeps direct entry and stock limits consistent.
+- Render the shared site footer from RootShell around every route; a root-level footer keeps contact and legal links available on customer, account, authentication and operational pages.

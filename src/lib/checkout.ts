@@ -22,6 +22,10 @@ export function canDeliver(subtotal: number, minDelivery: number) {
   return subtotal >= minDelivery;
 }
 
+export function canFinalizeOrder(termsAccepted: boolean) {
+  return termsAccepted;
+}
+
 export function checkoutTotals(subtotal: number, discountPercent = 0, itemDiscount = 0) {
   const discount = Math.round(subtotal * discountPercent) / 100 + itemDiscount;
   return { deliveryFee: DELIVERY_FEE, discount, total: Math.max(0, subtotal - discount) };

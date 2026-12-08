@@ -15,6 +15,7 @@ import { Route as AjudaRouteImport } from './routes/ajuda'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CarrinhoRouteImport } from './routes/carrinho'
 import { Route as ContaRouteImport } from './routes/conta'
+import { Route as ContactosRouteImport } from './routes/contactos'
 import { Route as DefinicoesRouteImport } from './routes/definicoes'
 import { Route as EncomendasRouteImport } from './routes/encomendas'
 import { Route as OperadorRouteImport } from './routes/operador'
@@ -57,6 +58,11 @@ const CarrinhoRoute = CarrinhoRouteImport.update({
 const ContaRoute = ContaRouteImport.update({
   id: '/conta',
   path: '/conta',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactosRoute = ContactosRouteImport.update({
+  id: '/contactos',
+  path: '/contactos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DefinicoesRoute = DefinicoesRouteImport.update({
@@ -133,6 +139,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/carrinho': typeof CarrinhoRoute
   '/conta': typeof ContaRoute
+  '/contactos': typeof ContactosRoute
   '/definicoes': typeof DefinicoesRoute
   '/encomendas': typeof EncomendasRoute
   '/operador': typeof OperadorRoute
@@ -154,6 +161,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/carrinho': typeof CarrinhoRoute
   '/conta': typeof ContaRoute
+  '/contactos': typeof ContactosRoute
   '/definicoes': typeof DefinicoesRoute
   '/encomendas': typeof EncomendasRoute
   '/operador': typeof OperadorRoute
@@ -176,6 +184,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/carrinho': typeof CarrinhoRoute
   '/conta': typeof ContaRoute
+  '/contactos': typeof ContactosRoute
   '/definicoes': typeof DefinicoesRoute
   '/encomendas': typeof EncomendasRoute
   '/operador': typeof OperadorRoute
@@ -199,6 +208,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/carrinho'
     | '/conta'
+    | '/contactos'
     | '/definicoes'
     | '/encomendas'
     | '/operador'
@@ -220,6 +230,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/carrinho'
     | '/conta'
+    | '/contactos'
     | '/definicoes'
     | '/encomendas'
     | '/operador'
@@ -241,6 +252,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/carrinho'
     | '/conta'
+    | '/contactos'
     | '/definicoes'
     | '/encomendas'
     | '/operador'
@@ -263,6 +275,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   CarrinhoRoute: typeof CarrinhoRoute
   ContaRoute: typeof ContaRoute
+  ContactosRoute: typeof ContactosRoute
   DefinicoesRoute: typeof DefinicoesRoute
   EncomendasRoute: typeof EncomendasRoute
   OperadorRoute: typeof OperadorRoute
@@ -320,6 +333,13 @@ declare module '@tanstack/react-router' {
       path: '/conta'
       fullPath: '/conta'
       preLoaderRoute: typeof ContaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contactos': {
+      id: '/contactos'
+      path: '/contactos'
+      fullPath: '/contactos'
+      preLoaderRoute: typeof ContactosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/definicoes': {
@@ -423,6 +443,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   CarrinhoRoute: CarrinhoRoute,
   ContaRoute: ContaRoute,
+  ContactosRoute: ContactosRoute,
   DefinicoesRoute: DefinicoesRoute,
   EncomendasRoute: EncomendasRoute,
   OperadorRoute: OperadorRoute,
