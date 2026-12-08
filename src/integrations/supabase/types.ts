@@ -25,6 +25,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           admin_note?: string | null
           created_at?: string
@@ -53,17 +54,18 @@ export type Database = {
           actor_id: string | null
           category: string
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           entity_id: string | null
           id: string
           summary: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
           category: string
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           entity_id?: string | null
           id?: string
           summary?: string
@@ -73,7 +75,7 @@ export type Database = {
           actor_id?: string | null
           category?: string
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           entity_id?: string | null
           id?: string
           summary?: string
@@ -90,6 +92,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -126,6 +129,7 @@ export type Database = {
           quantity: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           operator_id: string
@@ -161,6 +165,7 @@ export type Database = {
           unit_label: string
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -222,6 +227,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cancelled_by_customer?: boolean
           created_at?: string
@@ -295,6 +301,7 @@ export type Database = {
           unit_label: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -338,6 +345,7 @@ export type Database = {
           phone: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           full_name?: string
@@ -369,6 +377,7 @@ export type Database = {
           starts_at: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           code?: string | null
           created_at?: string
@@ -409,6 +418,7 @@ export type Database = {
           min_delivery_amount: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: boolean
           min_delivery_amount?: number
@@ -433,6 +443,7 @@ export type Database = {
           phone: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address: string
           created_at?: string
@@ -470,6 +481,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           address: string
           city?: string
@@ -503,6 +515,7 @@ export type Database = {
           permission: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -523,6 +536,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
@@ -567,7 +581,7 @@ export type Database = {
           phone: string
         }[]
       }
-      log_sign_in: { Args: never; Returns: undefined }
+      log_sign_in: { Args: Record<PropertyKey, never>; Returns: undefined }
       write_audit: {
         Args: {
           _action: string
